@@ -1,7 +1,14 @@
 name = "folio"
-description = "Minimal retro theme with a warm paper aesthetic"
-homepage = "https://cielbird.github.io"
-min_version = "0.17.0"
+description = "folio is a theme for Zola"
 license = "MIT"
+homepage = "https://github.com/Cielbird/folio"
+min_version = "0.23"
+
+[author]
+name = "Guilhem Ané"
+homepage = "https://github.com/Cielbird"
 
 [extra]
+# Lists the templates iterate over; Tera errors when iterating an undefined value.
+menu = []
+social_links = []

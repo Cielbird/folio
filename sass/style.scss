@@ -1,9 +1,9 @@
 :root {
   --bg: #ffffff;
   --surface: #edeae3;
-  --text: #1a1410;
+  --text: #402d21;
   --text-muted: #7a6e60;
-  --accent: #9a5c00;
+  --accent: #941818;
 
   --nav-height: 56px;
   --max-width: 1040px;
@@ -18,7 +18,7 @@
   --surface: #1c1a14;
   --text: #ddd5c4;
   --text-muted: #7a7060;
-  --accent: #c87e20;
+  --accent: #c12a2a;
 }
 
 *,
@@ -238,17 +238,6 @@ video {
     background: var(--text);
     color: var(--bg);
     opacity: 1;
-  }
-}
-
-.see-all {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-muted);
-
-  &:hover {
-    color: var(--accent);
-    text-decoration: none;
   }
 }
 
@@ -609,9 +598,6 @@ video {
 }
 
 .post-header {
-  margin-bottom: 2.5rem;
-  padding-bottom: 1.5rem;
-
   h1 {
     font-size: clamp(1.6rem, 3.5vw, 2.4rem);
     font-weight: 700;
@@ -637,7 +623,10 @@ video {
 
 .post-header-info {
   display: flex;
-  gap: 0.4rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  margin-top: 0.8rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--text-muted);

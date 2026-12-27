@@ -8,10 +8,7 @@ endblock description %}
 <article class="prose">
   <header class="post-header">
     <div class="post-header-meta">
-      <a href="/projects" class="back-link">← Projects</a>
-      <div class="post-header-info">
-        <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%B %d, %Y") }}</time>
-      </div>
+      <a href="/projects" class="back-link"><- Projects</a>
     </div>
     <h1>{{ page.title }}</h1>
     <div class="link-list">
@@ -55,6 +52,15 @@ endblock description %}
       {% endfor %}
     </div>
     {% endif %}
+    <div class="post-header-info">
+      <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%B %d, %Y") }}</time>
+      {% if page.updated %}
+      <time datetime="{{ page.updated | date(format='%Y-%m-%d') }}">Updated on {{ page.updated | date(format="%B %d, %Y") }}</time>
+      {% endif %}
+      {% if page.reading_time %}
+      <span class="reading-time">{{ page.reading_time }} min read</span>
+      {% endif %}
+    </div>
   </header>
 
   {% if page.extra.video %}

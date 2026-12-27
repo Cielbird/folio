@@ -6,7 +6,15 @@
 <h1 class="page-title">projects</h1>
 
 {% set seen = [] %}
-{% for page in section.pages %}{% if page.taxonomies.tags %}{% for tag in page.taxonomies.tags %}{% if tag not in seen %}{% set_global seen = seen | concat(with=[tag]) %}{% endif %}{% endfor %}{% endif %}{% endfor %}
+{% for page in section.pages %}
+  {% if page.taxonomies.tags %}
+    {% for tag in page.taxonomies.tags %}
+      {% if tag not in seen %}
+        {% set_global seen = [...seen, tag] %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endfor %}
 
 {% if seen %}
 <div class="filter-bar" id="tag-filter">

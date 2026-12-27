@@ -7,13 +7,7 @@
 <article class="prose">
   <header class="post-header">
     <div class="post-header-meta">
-      <a href="/blog" class="back-link">← Blog</a>
-      <div class="post-header-info">
-        <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%B %d, %Y") }}</time>
-        {% if page.reading_time %}
-        <span class="reading-time">· {{ page.reading_time }} min read</span>
-        {% endif %}
-      </div>
+      <a href="/blog" class="back-link"><- Blog</a>
     </div>
     <h1>{{ page.title }}</h1>
     {% if page.description %}
@@ -26,6 +20,15 @@
       {% endfor %}
     </div>
     {% endif %}
+    <div class="post-header-info">
+      <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%B %d, %Y") }}</time>
+      {% if page.updated %}
+      <time datetime="{{ page.updated | date(format='%Y-%m-%d') }}">Updated on {{ page.updated | date(format="%B %d, %Y") }}</time>
+      {% endif %}
+      {% if page.reading_time %}
+      <span class="reading-time">{{ page.reading_time }} min read</span>
+      {% endif %}
+    </div>
   </header>
 
   <div class="prose-content">

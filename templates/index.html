@@ -30,7 +30,8 @@
 
 {% set blog_section = get_section(path="blog/_index.md") %}
 {% set projects_section = get_section(path="projects/_index.md") %}
-{% set all_pages = blog_section.pages | concat(with=projects_section.pages) | sort(attribute="date") | reverse %}
+{% set merged_pages = [...blog_section.pages, ...projects_section.pages] %}
+{% set all_pages = merged_pages | sort(attribute="date") | reverse %}
 
 <div class="post-list">
   {% for page in all_pages %}
