@@ -1,3 +1,4 @@
+{% component video(src, autoplay, caption) -%}
 <figure class="media-figure">
   <video
     src="{{ src }}"
@@ -6,3 +7,4 @@
   ></video>
   {% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
 </figure>
+{%- endcomponent video -%}

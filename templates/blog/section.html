@@ -18,7 +18,7 @@
 
 {% if seen %}
 <div class="filter-bar" id="tag-filter">
-  <button class="filter-btn active" data-tag="all">all</button>
+  <button class="filter-btn active" data-tag="all">*</button>
   {% for tag in seen %}
   <button class="filter-btn" data-tag="{{ tag }}">{{ tag }}</button>
   {% endfor %}
