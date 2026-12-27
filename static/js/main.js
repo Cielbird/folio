@@ -12,9 +12,13 @@ if (themeBtn) {
     const current = html.getAttribute('data-theme') || 'light';
     const next = current === 'dark' ? 'light' : 'dark';
     html.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
   });
 }
+
+// Follow OS theme changes
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+  html.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+});
 
 // ── Mobile nav ────────────────────────────────────────────
 const navToggle = document.getElementById('nav-toggle');

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <script>
     (function() {
-      var t = localStorage.getItem('theme') || 'light';
+      var t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', t);
       document.documentElement.classList.add('no-transition');
     })();
@@ -62,10 +62,8 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <span>© {{ now() | date(format="%Y") }} {{ config.extra.author }}</span>
-    <span>·</span>
     <a href="{{ get_url(path='atom.xml') | safe }}">RSS</a>
     {% if config.extra.email %}
-    <span>·</span>
     <span>Feel free to reach out: <a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></span>
     {% endif %}
   </div>

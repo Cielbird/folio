@@ -31,7 +31,6 @@
     <h2><a href="{{ page.permalink | safe }}">{{ page.title }}</a></h2>
     <div class="post-card-meta">
       <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%b %d, %Y") }}</time>
-      {% if page.reading_time %}<span>· {{ page.reading_time }} min</span>{% endif %}
       {% if page.taxonomies.tags %}
       <div class="tag-list">
         {% for tag in page.taxonomies.tags %}
