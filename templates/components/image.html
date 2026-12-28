@@ -1,5 +1,9 @@
-<!-- TODO add caption option -->
-{% component image(path, alt="", width=900) -%}
+{% component image(path, width=900, caption="") -%}
 {% set img = resize_image(path=path, width=width, op="fit_width") -%}
-<img src="{{ img.url }}" alt="{{ alt | default(value='') }}" loading="lazy">
+<figure class="media-figure">
+<img src="{{ img.url }}" alt="{{ caption }}" loading="lazy">
+{%- if caption %}
+<figcaption>{{ caption }}</figcaption>
+{%- endif %}
+</figure>
 {%- endcomponent image -%}
