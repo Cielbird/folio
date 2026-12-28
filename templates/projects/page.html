@@ -70,7 +70,8 @@ endblock description %}
   </div>
   {% elif page.extra.image %}
   <div class="project-hero-media">
-    <img src="{{ page.path | safe }}{{ page.extra.image }}" alt="{{ page.title }}" class="project-hero-img">
+    {%- set image = resize_image(path=page.extra.image, width=900, op="fit_width") %}
+    <img src="{{ image.url | safe }}" alt="{{ page.title }}" class="project-hero-img">
   </div>
   {% endif %}
 

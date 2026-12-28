@@ -30,7 +30,8 @@
   <article class="project-card filterable" data-tags="{% if page.taxonomies.tags %}{{ page.taxonomies.tags | join(sep=' ') }}{% endif %}">
     {% if page.extra.image %}
     <a href="{{ page.permalink | safe }}" class="project-media">
-      <img src="{{ page.path | safe }}{{ page.extra.image }}" alt="{{ page.title }}" loading="lazy">
+      {%- set image = resize_image(path=page.extra.image, width=900, op="fit_width") %}
+      <img src="{{ image.url | safe }}" alt="{{ page.title }}" loading="lazy">
     </a>
     {% elif page.extra.video %}
     <a href="{{ page.permalink | safe }}" class="project-media project-media--video">
